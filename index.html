@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning con Scikit-learn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<div>
+        <p>Nombre: Diego sosa</p>
+        <p>CI:30887624</p>
+</div>
+<body>
+    <header>
+        <div class="container">
+            <div>
+                <h1>Teleprocesos</h1>
+                <h1>Machine Learning con Scikit-learn</h1>
+                <p class="subtitle">Conceptos fundamentales y ejemplos prácticos</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Índice</h3>
+            <ul>
+                <li><a href="#introduccion" class="active">Introducción</a></li>
+                <li><a href="#scikit-learn">Scikit-learn</a></li>
+                <li><a href="#tipos-aprendizaje">Tipos de Aprendizaje</a></li>
+                <li><a href="#algoritmos-comunes">Algoritmos Comunes</a></li>
+                <li><a href="#proceso-ml">Proceso ML</a></li>
+                <li><a href="#ejemplo-practico">Ejemplo Práctico</a></li>
+            </ul>
+        </aside>
+        
+        <main class="content">
+            <section id="introduccion">
+                <h2>Introducción a Machine Learning</h2>
+                <p>El <strong>Machine Learning</strong> (Aprendizaje Automático) es una rama de la inteligencia artificial que permite a los sistemas aprender patrones a partir de datos, sin ser programados explícitamente.</p>
+                
+                <div class="example-box">
+                    <h3>Ejemplo Analógico</h3>
+                    <p>Imagina enseñar a un niño a reconocer gatos. En lugar de darle reglas detalladas, le muestras muchas imágenes de gatos. Con el tiempo, el niño aprende a reconocer patrones que definen a un gato.</p>
+                </div>
+                
+                <h3>¿Por qué es importante?</h3>
+                <ul class="concept-list">
+                    <li>Automatiza tareas complejas</li>
+                    <li>Encuentra patrones en grandes volúmenes de datos</li>
+                    <li>Mejora con más datos y experiencia</li>
+                    <li>Permite predicciones y decisiones basadas en datos</li>
+                </ul>
+            </section>
+            
+            <section id="scikit-learn">
+                <h2>Scikit-learn: La Biblioteca de ML en Python</h2>
+                <p><strong>Scikit-learn</strong> es una de las bibliotecas más populares para Machine Learning en Python. Ofrece herramientas simples y eficientes para:</p>
+                
+                <ul class="concept-list">
+                    <li>Preprocesamiento de datos</li>
+                    <li>Clasificación, regresión y clustering</li>
+                    <li>Selección de modelos</li>
+                    <li>Evaluación de modelos</li>
+                </ul>
+                
+                <div class="code-container">
+                    <span class="code-comment"># Instalación de scikit-learn</span><br>
+                    pip install scikit-learn<br>
+                    <br>
+                    <span class="code-comment"># Importación básica</span><br>
+                    <span class="code-keyword">import</span> sklearn<br>
+                    <span class="code-keyword">from</span> sklearn <span class="code-keyword">import</span> datasets, model_selection, metrics<br>
+                </div>
+                
+                <h3>Ventajas de Scikit-learn</h3>
+                <ul class="concept-list">
+                    <li>Interfaz consistente para todos los algoritmos</li>
+                    <li>Excelente documentación</li>
+                    <li>Comunidad activa</li>
+                    <li>Integración con el ecosistema Python (NumPy, Pandas)</li>
+                </ul>
+            </section>
+            
+            <section id="tipos-aprendizaje">
+                <h2>Tipos de Aprendizaje en Machine Learning</h2>
+                
+                <h3>Aprendizaje Supervisado</h3>
+                <p>El modelo aprende a partir de datos etiquetados (conocidos los resultados).</p>
+                
+                <div class="code-container">
+                    <span class="code-comment"># Ejemplo: Clasificación de flores</span><br>
+                    <span class="code-comment"># Características: longitud y ancho de pétalos</span><br>
+                    <span class="code-comment"># Etiquetas: tipo de flor (setosa, versicolor, virginica)</span><br>
+                    <br>
+                    <span class="code-keyword">from</span> sklearn <span class="code-keyword">import</span> datasets<br>
+                    iris = datasets.load_iris()<br>
+                    X = iris.data  <span class="code-comment"># Características</span><br>
+                    y = iris.target  <span class="code-comment"># Etiquetas</span><br>
+                </div>
+                
+                <h3>Aprendizaje No Supervisado</h3>
+                <p>El modelo encuentra patrones en datos sin etiquetas.</p>
+                
+                <div class="code-container">
+                    <span class="code-comment"># Ejemplo: Agrupación de clientes</span><br>
+                    <span class="code-comment"># Características: edad, ingresos, gastos</span><br>
+                    <span class="code-comment"># Objetivo: agrupar clientes similares</span><br>
+                    <br>
+                    <span class="code-keyword">from</span> sklearn.cluster <span class="code-keyword">import</span> KMeans<br>
+                    kmeans = KMeans(n_clusters=3)<br>
+                    grupos = kmeans.fit_predict(X)<br>
+                </div>
+                
+                <h3>Aprendizaje por Refuerzo</h3>
+                <p>El modelo aprende mediante recompensas y castigos (no cubierto por scikit-learn).</p>
+            </section>
+            
+            <section id="algoritmos-comunes">
+                <h2>Algoritmos Comunes en Scikit-learn</h2>
+                
+                <h3>Regresión Lineal</h3>
+                <p>Predice valores continuos mediante una relación lineal.</p>
+                
+                <div class="code-container">
+                    <span class="code-keyword">from</span> sklearn.linear_model <span class="code-keyword">import</span> LinearRegression<br>
+                    <span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split<br>
+                    <br>
+                    <span class="code-comment"># Dividir datos</span><br>
+                    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)<br>
+                    <br>
+                    <span class="code-comment"># Crear y entrenar modelo</span><br>
+                    modelo = LinearRegression()<br>
+                    modelo.fit(X_train, y_train)<br>
+                    <br>
+                    <span class="code-comment"># Predecir</span><br>
+                    predicciones = modelo.predict(X_test)<br>
+                </div>
+                
+                <h3>Árboles de Decisión</h3>
+                <p>Divide los datos mediante reglas de decisión.</p>
+                
+                <div class="code-container">
+                    <span class="code-keyword">from</span> sklearn.tree <span class="code-keyword">import</span> DecisionTreeClassifier<br>
+                    <br>
+                    arbol = DecisionTreeClassifier(max_depth=3)<br>
+                    arbol.fit(X_train, y_train)<br>
+                    precision = arbol.score(X_test, y_test)<br>
+                    print(<span class="code-string">f"Precisión: {precision:.2f}"</span>)<br>
+                </div>
+                
+                <h3>K-Vecinos Más Cercanos (KNN)</h3>
+                <p>Clasifica basándose en los k ejemplos más similares.</p>
+                
+                <div class="code-container">
+                    <span class="code-keyword">from</span> sklearn.neighbors <span class="code-keyword">import</span> KNeighborsClassifier<br>
+                    <br>
+                    knn = KNeighborsClassifier(n_neighbors=5)<br>
+                    knn.fit(X_train, y_train)<br>
+                </div>
+            </section>
+            
+            <section id="proceso-ml">
+                <h2>Proceso Típico de un Proyecto de ML</h2>
+                
+                <ol class="concept-list">
+                    <li><strong>Recolección de datos:</strong> Obtener datos relevantes para el problema</li>
+                    <li><strong>Preprocesamiento:</strong> Limpiar y preparar los datos</li>
+                    <li><strong>Análisis exploratorio:</strong> Entender los datos y sus patrones</li>
+                    <li><strong>División de datos:</strong> Separar en conjuntos de entrenamiento y prueba</li>
+                    <li><strong>Selección de modelo:</strong> Elegir el algoritmo apropiado</li>
+                    <li><strong>Entrenamiento:</strong> Ajustar el modelo a los datos de entrenamiento</li>
+                    <li><strong>Evaluación:</strong> Medir el rendimiento con datos de prueba</li>
+                    <li><strong>Ajuste:</strong> Optimizar hiperparámetros del modelo</li>
+                    <li><strong>Despliegue:</strong> Implementar el modelo en producción</li>
+                </ol>
+                
+                <div class="example-box">
+                    <h3>Flujo de Trabajo en Scikit-learn</h3>
+                    <p>Scikit-learn sigue una interfaz consistente:</p>
+                    <ol class="concept-list">
+                        <li>Importar y crear el modelo</li>
+                        <li>Dividir datos (train_test_split)</li>
+                        <li>Entrenar (modelo.fit())</li>
+                        <li>Predecir (modelo.predict())</li>
+                        <li>Evaluar (métricas de sklearn)</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <section id="ejemplo-practico">
+                <h2>Ejemplo Práctico: Clasificación con el Dataset Iris</h2>
+                
+                <div class="code-container">
+                    <span class="code-comment"># 1. Importar bibliotecas</span><br>
+                    <span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np<br>
+                    <span class="code-keyword">from</span> sklearn <span class="code-keyword">import</span> datasets<br>
+                    <span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split<br>
+                    <span class="code-keyword">from</span> sklearn.neighbors <span class="code-keyword">import</span> KNeighborsClassifier<br>
+                    <span class="code-keyword">from</span> sklearn.metrics <span class="code-keyword">import</span> accuracy_score, confusion_matrix<br>
+                    <br>
+                    <span class="code-comment"># 2. Cargar datos</span><br>
+                    iris = datasets.load_iris()<br>
+                    X = iris.data<br>
+                    y = iris.target<br>
+                    <br>
+                    <span class="code-comment"># 3. Dividir datos (80% entrenamiento, 20% prueba)</span><br>
+                    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)<br>
+                    <br>
+                    <span class="code-comment"># 4. Crear y entrenar modelo</span><br>
+                    modelo = KNeighborsClassifier(n_neighbors=3)<br>
+                    modelo.fit(X_train, y_train)<br>
+                    <br>
+                    <span class="code-comment"># 5. Hacer predicciones</span><br>
+                    y_pred = modelo.predict(X_test)<br>
+                    <br>
+                    <span class="code-comment"># 6. Evaluar modelo</span><br>
+                    precision = accuracy_score(y_test, y_pred)<br>
+                    matriz_confusion = confusion_matrix(y_test, y_pred)<br>
+                    <br>
+                    print(<span class="code-string">f"Precisión del modelo: {precision:.2f}"</span>)<br>
+                    print(<span class="code-string">"Matriz de confusión:"</span>)<br>
+                    print(matriz_confusion)<br>
+                </div>
+                
+                <h3>Resultado Esperado</h3>
+                <p>Este código debería producir una precisión superior al 90%, demostrando que el modelo puede clasificar correctamente las especies de iris basándose en las medidas de sus pétalos y sépalos.</p>
+            </section>
+        </main>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Machine Learning con Scikit-learn - Conceptos Fundamentales</p>
+            <p>Scikit-learn hace que implementar algoritmos de ML sea accesible para todos</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación suave y actualización del índice activo
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remover clase active de todos los enlaces
+                document.querySelectorAll('.sidebar a').forEach(l => l.classList.remove('active'));
+                
+                // Agregar clase active al enlace clickeado
+                this.classList.add('active');
+                
+                // Desplazamiento suave a la sección
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Actualizar enlace activo al hacer scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.sidebar a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
